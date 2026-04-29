@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-soft: #f1f5f9;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  @apply min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  @apply text-inherit no-underline;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  @apply cursor-pointer;
+}
+
+h1 {
+  @apply text-3xl font-semibold tracking-normal text-[var(--text)];
+}
+
+h2 {
+  @apply text-xl font-semibold tracking-normal text-[var(--text)];
+}
+
+h3 {
+  @apply text-lg font-medium tracking-normal text-[var(--text)];
+}
+
+p {
+  @apply text-sm leading-6 text-[var(--muted)];
+}
+
+.container-custom {
+  @apply mx-auto w-full max-w-5xl px-4 py-8 sm:px-6;
+}
+
+.page-header {
+  @apply mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between;
+}
+
+.card {
+  @apply rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm;
+}
+
+.auth-shell {
+  @apply mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-10;
+}
+
+.auth-card {
+  @apply rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm;
+}
+
+.btn {
+  @apply inline-flex min-h-10 items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-colors;
+}
+
+.btn-primary {
+  @apply bg-[var(--primary)] text-white hover:bg-[var(--primary-hover)] focus:outline-none focus:ring-2 focus:ring-blue-200;
+}
+
+.btn-danger {
+  @apply bg-[var(--danger-soft)] text-[var(--danger)] hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-100;
+}
+
+.btn-outline {
+  @apply border border-[var(--border)] bg-white text-slate-700 hover:bg-[var(--surface-soft)] focus:outline-none focus:ring-2 focus:ring-slate-200;
+}
+
+.input {
+  @apply h-11 w-full rounded-lg border border-[var(--border)] bg-white px-3 text-sm text-[var(--text)] outline-none transition;
+  @apply placeholder:text-slate-400 focus:border-blue-300 focus:ring-2 focus:ring-blue-100;
+}
+
+.label {
+  @apply mb-1.5 block text-sm font-medium text-slate-700;
+}
+
+.table-wrap {
+  @apply overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--surface)];
+}
+
+.table {
+  @apply w-full min-w-[560px] border-collapse text-sm;
+}
+
+.table th {
+  @apply border-b border-[var(--border)] bg-[var(--surface-soft)] px-4 py-3 text-left text-xs font-semibold uppercase tracking-normal text-slate-500;
+}
+
+.table td {
+  @apply border-b border-[var(--border)] px-4 py-3 text-slate-700;
+}
+
+.table tr:last-child td {
+  @apply border-b-0;
+}
+
+.loader {
+  @apply h-6 w-6 animate-spin rounded-full border-2 border-slate-200 border-t-[var(--primary)];
+}
+
+.empty-state {
+  @apply rounded-lg border border-dashed border-[var(--border)] bg-white px-4 py-10 text-center text-sm text-[var(--muted)];
+}
+
+.error-text {
+  @apply text-sm text-[var(--danger)];
 }
